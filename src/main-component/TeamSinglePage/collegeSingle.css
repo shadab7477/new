@@ -1,0 +1,812 @@
+/* Base Styles */
+.college-single-page {
+    min-height: 100vh;
+    background-color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Loading Screen */
+.loading-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #002147;
+}
+
+.loading-spinner {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border-top: 2px solid white;
+    border-bottom: 2px solid white;
+}
+
+/* Not Found Screen */
+.not-found-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #002147;
+    color: white;
+}
+
+.not-found-text {
+    font-size: 2rem;
+    font-weight: 600;
+}
+/* Hero Section */
+.college-hero {
+    height: 450px;
+    display: flex;
+    overflow: hidden;
+}
+
+/* Image side */
+.hero-image {
+    flex: 0 0 50%;
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+    padding: 20px;
+    border-radius: 20px;
+    order: 2;   /* 👉 default: image right */
+}
+
+/* Content side */
+.hero-content {
+    flex: 0 0 50%;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    order: 1;   /* 👉 default: content left */
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .college-hero {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .hero-image,
+    .hero-content {
+        flex: 0 0 100%;
+        width: 100%;
+        height: auto;
+    }
+
+    .hero-image {
+        order: 1; /* 👉 mobile pe image upar */
+    }
+
+    .hero-content {
+        order: 2; /* 👉 mobile pe content niche */
+    }
+}
+
+
+
+.hero-text {
+    max-width: 800px;
+    color: rgb(0, 0, 0);
+}
+
+.college-name {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+    color: rgb(0, 0, 0);
+}
+
+.college-meta {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    font-size: 1.1rem;
+}
+
+.meta-icon {
+    margin-right: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.college-tagline {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    color: rgb(0, 0, 0);
+}
+
+.apply-button-2 {
+    background-color: #002244;
+    color: white;
+    font-weight: 700;
+    padding: 0.75rem 3rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* Main Container */
+.college-container {
+    max-width: 1470px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+}
+
+/* Quick Facts */
+.quick-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.fact-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    border: 1px solid #002244;
+    align-items: flex-start;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.fact-icon {
+    background: #002147;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+
+.fact-icon svg {
+    font-size: 1.2rem;
+}
+
+.fact-content h3 {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.fact-content p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #002147;
+}
+
+.fact-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.fact-tags span {
+    background: #f0f7ff;
+    color: #002147;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Tabs Navigation */
+.tabs-navigation {
+    display: flex;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 2rem;
+}
+
+.tab-button {
+    padding: 0.75rem 1.5rem;
+    background: none;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #666;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.tab-button:hover {
+    color: #002147;
+}
+
+.tab-button.active {
+    color: #002147;
+}
+
+.tab-button.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #002147;
+    border-radius: 3px 3px 0 0;
+}
+
+/* Tab Content */
+.tab-content {
+    min-height: 400px;
+}
+
+.tab-content h2 {
+    font-size: 1.8rem;
+    color: #002147;
+    margin-bottom: 1.5rem;
+}
+
+.tab-content p {
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+}
+
+/* Overview Tab */
+.highlight-box {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    border-left: 4px solid #002147;
+}
+
+.highlight-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #002147;
+}
+
+.highlight-box ul {
+    list-style: none;
+    padding: 0;
+}
+
+.highlight-box li {
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+}
+
+.highlight-box svg {
+    margin-right: 0.75rem;
+    color: #002147;
+}
+
+.contact-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #002147;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.contact-icon {
+    margin-right: 1rem;
+    color: #002147;
+    font-size: 1.2rem;
+}
+
+/* Courses Tab */
+.course-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.course-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.course-header {
+    background: #002147;
+    color: white;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.course-icon {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+
+.course-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.course-details {
+    padding: 1.5rem;
+}
+
+.course-details p {
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+}
+
+.specialization-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.5rem 0 1rem;
+}
+
+.specialization-tags span {
+    background: #f0f7ff;
+    color: #002147;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+}
+
+.course-button {
+    width: 100%;
+    background: #f0f7ff;
+    color: #002147;
+    border: none;
+    padding: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.course-button:hover {
+    background: #002147;
+    color: white;
+}
+
+/* Admission Tab */
+.process-steps {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.step {
+    display: flex;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.step-number {
+    background: #002147;
+    color: white;
+    width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.step-content {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+.step-content h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: #002147;
+}
+
+.exam-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.exam-tags span {
+    background: #f0f7ff;
+    color: #002147;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.important-dates h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #002147;
+}
+
+.dates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.date-item {
+    display: flex;
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.date-icon {
+    margin-right: 1rem;
+    color: #002147;
+    font-size: 1.2rem;
+}
+
+.date-item h4 {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+}
+
+.date-item p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Placement Tab */
+.placement-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.stat-card h3 {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.stat-card p {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #002147;
+    margin: 0;
+}
+
+.recruiters h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #002147;
+}
+
+.recruiter-logos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.logo-item {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #002147;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.placement-highlights h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #002147;
+}
+
+.placement-highlights ul {
+    list-style: none;
+    padding: 0;
+}
+
+.placement-highlights li {
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+}
+
+.placement-highlights svg {
+    margin-right: 0.75rem;
+    color: #002147;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+
+    
+    .college-name {
+        font-size: 2.2rem;
+    }
+    
+    .college-meta {
+        flex-direction: row;
+        gap: 1rem;
+    }
+    
+    .hero-content {
+        padding: 0 1.5rem;
+    }
+    
+    .college-container {
+        padding: 0 1.5rem 3rem;
+    }
+    
+    .quick-facts {
+        grid-template-columns: 1fr;
+    }
+    
+    .tabs-navigation {
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+    
+    .tab-button {
+        white-space: nowrap;
+    }
+}
+
+/* Add these new styles to your existing collegeSingle.css file */
+
+/* Course Info Items */
+.course-info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+}
+
+.info-icon {
+    margin-right: 0.5rem;
+    color: #002147;
+    font-size: 1rem;
+}
+
+.specialization-section {
+    margin: 1rem 0;
+}
+
+/* Admission Process Improvements */
+.admission-intro {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+/* Required Documents */
+.required-documents {
+    margin-top: 2rem;
+}
+
+.required-documents h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #002147;
+}
+
+.documents-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.document-item {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.doc-icon {
+    margin-right: 1rem;
+    color: #002147;
+    font-size: 1.2rem;
+}
+
+/* Enhanced Course Cards */
+.courses-intro {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+/* Additional Stat Card */
+.placement-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Enhanced Recruiters Grid */
+.recruiter-logos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+/* Responsive Adjustments for New Content */
+@media (max-width: 768px) {
+    .documents-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .course-info-item {
+        font-size: 0.9rem;
+    }
+    
+    .admission-intro,
+    .courses-intro {
+        font-size: 1rem;
+    }
+    
+    .dates-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Enhanced Step Process */
+.process-steps {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.step {
+    display: flex;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.step-number {
+    background: #002147;
+    color: white;
+    width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.step-content {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+.step-content h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: #002147;
+    font-size: 1.1rem;
+}
+
+.step-content p {
+    margin: 0;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* Add to your collegeSingle.css file */
+
+.course-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.course-header > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.course-type-badge {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    align-self: flex-start;
+}
+
+.course-icon {
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+.course-details {
+    color: #e0e0e0;
+}
+
+.course-details p {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.specialization-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.spec-tag {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
