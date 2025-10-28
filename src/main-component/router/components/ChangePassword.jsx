@@ -85,7 +85,7 @@ const ChangePassword = () => {
     try {
       const token = localStorage.getItem("userToken");
       if (!token) {
-        navigate("/login");
+        navigate("/user/login");
         return;
       }
 

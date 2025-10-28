@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useLocation } from "react-router-dom";
 import axios from "axios";
 import { FiStar, FiChevronRight, FiSearch, FiFilter } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
@@ -29,6 +29,17 @@ const OverseasEducation = (props) => {
   const API_URL = "https://collegeform.onrender.com" || "https://collegeform-production.up.railway.app" || "http://localhost:5000";
   const navigate = useNavigate();
   const { category } = useParams();
+  const location = useLocation();
+
+  // Get search query from URL
+  useEffect(() => {
+    const searchParams = new URLSearchParams(location.search);
+    const urlSearchQuery = searchParams.get('search');
+    
+    if (urlSearchQuery) {
+      setSearchQuery(urlSearchQuery);
+    }
+  }, [location.search]);
 
   // SEO Configuration based on route
   const getSeoConfig = () => {
@@ -66,6 +77,14 @@ const OverseasEducation = (props) => {
         ogTitle: 'Scholarship Opportunities – Study at Top Colleges for Less',
         ogDescription: 'Discover scholarship programs that make quality education affordable. Get help applying to top colleges with financial aid options.',
         heroTitle: 'Discover Scholarship Opportunities'
+      },
+      '/education/OnlineEducation': {
+        title: 'Online Education – Top Online Colleges & Courses | CollegeForms',
+        description: 'Explore top online education programs, distance learning courses, and virtual colleges. Get expert guidance on online MBA, BBA, PGDM and certification programs.',
+        keywords: 'online education, distance learning, online colleges, virtual courses, online MBA, digital education, e-learning programs',
+        ogTitle: 'Online Education Programs – Virtual Learning Courses',
+        ogDescription: 'Discover top online education programs and distance learning courses. Get expert guidance on virtual colleges and certification programs.',
+        heroTitle: 'Explore Online Education Programs'
       },
       // Default SEO
       default: {
@@ -134,9 +153,17 @@ const OverseasEducation = (props) => {
 
   // Filter colleges based on search query and filters
   const filteredColleges = colleges.filter(college => {
-    // Search filter
-    const searchMatch = college.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                       college.location.toLowerCase().includes(searchQuery.toLowerCase());
+    // Search filter - search in name, location, and specializations
+    const searchMatch = searchQuery 
+      ? college.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+        college.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (college.specializations && college.specializations.some(spec => 
+          spec.toLowerCase().includes(searchQuery.toLowerCase())
+        )) ||
+        (college.courses && college.courses.some(course => 
+          course.toLowerCase().includes(searchQuery.toLowerCase())
+        ))
+      : true;
     
     // Rating filter
     const ratingMatch = filters.rating ? college.rating >= filters.rating : true;
@@ -164,6 +191,33 @@ const OverseasEducation = (props) => {
 
   const formatFees = (min, max) => {
     return `${min?.toLocaleString("en-IN") || 'N/A'} - ${max?.toLocaleString("en-IN") || 'N/A'} Lakh`;
+  };
+
+  // Handle search input change and update URL
+  const handleSearchChange = (e) => {
+    const value = e.target.value;
+    setSearchQuery(value);
+    setCurrentPage(1);
+    
+    // Update URL with search query
+    const searchParams = new URLSearchParams(location.search);
+    if (value) {
+      searchParams.set('search', value);
+    } else {
+      searchParams.delete('search');
+    }
+    
+    navigate(`${location.pathname}?${searchParams.toString()}`, { replace: true });
+  };
+
+  // Clear search and update URL
+  const clearSearch = () => {
+    setSearchQuery("");
+    setCurrentPage(1);
+    
+    const searchParams = new URLSearchParams(location.search);
+    searchParams.delete('search');
+    navigate(`${location.pathname}?${searchParams.toString()}`, { replace: true });
   };
 
   if (loading) return (
@@ -196,20 +250,20 @@ const OverseasEducation = (props) => {
         
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`https://www.collegeforms.in${window.location.pathname}`} />
+        <meta property="og:url" content={`https://www.collegeforms.in${window.location.pathname}${window.location.search}`} />
         <meta property="og:title" content={seoConfig.ogTitle || seoConfig.title} />
         <meta property="og:description" content={seoConfig.ogDescription || seoConfig.description} />
         <meta property="og:image" content="https://www.collegeforms.in/images/education-options-og.jpg" />
         
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:url" content={`https://www.collegeforms.in${window.location.pathname}`} />
+        <meta name="twitter:url" content={`https://www.collegeforms.in${window.location.pathname}${window.location.search}`} />
         <meta name="twitter:title" content={seoConfig.ogTitle || seoConfig.title} />
         <meta name="twitter:description" content={seoConfig.ogDescription || seoConfig.description} />
         <meta name="twitter:image" content="https://www.collegeforms.in/images/education-options-twitter.jpg" />
         
         {/* Canonical URL */}
-        <link rel="canonical" href={`https://www.collegeforms.in${window.location.pathname}`} />
+        <link rel="canonical" href={`https://www.collegeforms.in${window.location.pathname}${window.location.search}`} />
       </Helmet>
       
       <Navbar hclass={'wpo-header-style-4'}/>
@@ -227,6 +281,15 @@ const OverseasEducation = (props) => {
               >
                 {seoConfig.heroTitle}
               </motion.h1>
+              {searchQuery && (
+                <motion.p
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                >
+                  Search results for: <strong>"{searchQuery}"</strong>
+                </motion.p>
+              )}
             </div>
           </div>
         </div>
@@ -239,13 +302,19 @@ const OverseasEducation = (props) => {
               <FiSearch className="search-icon" />
               <input
                 type="text"
-                placeholder="Search colleges or locations..."
+                placeholder="Search colleges, locations, or courses..."
                 value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  setCurrentPage(1);
-                }}
+                onChange={handleSearchChange}
               />
+              {searchQuery && (
+                <button 
+                  className="clear-search"
+                  onClick={clearSearch}
+                  title="Clear search"
+                >
+                  ×
+                </button>
+              )}
               <button 
                 className="filter-toggle"
                 onClick={() => setShowFilters(!showFilters)}
@@ -319,6 +388,9 @@ const OverseasEducation = (props) => {
           <div className="results-count">
             <p>
               Showing <strong>{currentColleges.length}</strong> of <strong>{filteredColleges.length}</strong> colleges
+              {searchQuery && (
+                <span> for "<strong>{searchQuery}</strong>"</span>
+              )}
             </p>
           </div>
 
@@ -368,14 +440,14 @@ const OverseasEducation = (props) => {
                           <p className={`card-text mb-1 ${expandedCards[college._id] ? '' : 'text-truncate-3'}`}>
                             {college.description || "A prestigious institution offering quality education."}
                           </p>
-                          {college.description?.length > 150 && (
+                          {/* {college.description?.length > 150 && (
                             <button 
                               className="btn btn-link p-0 text-primary small"
                               onClick={() => toggleExpand(college._id)}
                             >
                               {expandedCards[college._id] ? 'Read Less' : 'Read More'}
                             </button>
-                          )}
+                          )} */}
                         </div>
                         
                         <div className="college-meta d-flex justify-content-between mb-3">
@@ -392,7 +464,7 @@ const OverseasEducation = (props) => {
                         <div className="specializations mb-0">
                           {college.specializations?.length > 0 ? (
                             <div className="d-flex flex-wrap gap-1">
-                              {college.specializations.slice(0, 1).map(spec => (
+                              {college.specializations.slice(0, 2).map(spec => (
                                 <span key={spec} className="badge bg-light text-dark">
                                   {spec}
                                 </span>
@@ -453,21 +525,34 @@ const OverseasEducation = (props) => {
                     <img src="https://cdn-icons-png.flaticon.com/512/4076/4076478.png" alt="No results" />
                     <h4>No colleges found</h4>
                     <p>
-                      matching your search criteria
+                      {searchQuery 
+                        ? `matching "${searchQuery}"`
+                        : 'matching your search criteria'
+                      }
                     </p>
-                    <button 
-                      className="reset-btn"
-                      onClick={() => {
-                        setSearchQuery("");
-                        setFilters({
-                          rating: null,
-                          fees: null,
-                          location: ""
-                        });
-                      }}
-                    >
-                      Reset Filters
-                    </button>
+                    <div className="d-flex gap-2 justify-content-center">
+                      <button 
+                        className="reset-btn"
+                        onClick={() => {
+                          clearSearch();
+                          setFilters({
+                            rating: null,
+                            fees: null,
+                            location: ""
+                          });
+                        }}
+                      >
+                        Reset All
+                      </button>
+                      {searchQuery && (
+                        <button 
+                          className="reset-btn secondary"
+                          onClick={clearSearch}
+                        >
+                          Clear Search Only
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </motion.div>
               )}
@@ -583,6 +668,7 @@ const OverseasEducation = (props) => {
           box-shadow: 0 5px 15px rgba(0, 33, 71, 0.1);
           margin-bottom: 20px;
           border: 1px solid #e0e6ed;
+          position: relative;
         }
         
         .search-icon {
@@ -598,6 +684,21 @@ const OverseasEducation = (props) => {
           padding: 10px 0;
           font-size: 16px;
           background: transparent;
+        }
+        
+        .clear-search {
+          background: none;
+          border: none;
+          font-size: 20px;
+          color: #7d879c;
+          cursor: pointer;
+          padding: 0 8px;
+          margin-right: 10px;
+          transition: color 0.3s ease;
+        }
+        
+        .clear-search:hover {
+          color: #002147;
         }
         
         .filter-toggle {
@@ -790,10 +891,19 @@ const OverseasEducation = (props) => {
           font-weight: 500;
           cursor: pointer;
           transition: all 0.3s ease;
+          margin: 0 5px;
         }
         
         .reset-btn:hover {
           background: #003366;
+        }
+        
+        .reset-btn.secondary {
+          background: #6c757d;
+        }
+        
+        .reset-btn.secondary:hover {
+          background: #5a6268;
         }
         
         /* Loading Screen */

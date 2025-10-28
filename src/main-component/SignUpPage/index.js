@@ -41,7 +41,7 @@ const SignUpPage = (props) => {
             });
             validator.hideMessages();
             toast.success('Registration Complete successfully!');
-            push('/login');
+            push('/user/login');
         } else {
             validator.showMessages();
             toast.error('Empty field is not allowed!');

@@ -4,6 +4,7 @@ import { Menu, MenuItem, IconButton, Typography } from "@mui/material";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import SearchIcon from "@mui/icons-material/Search";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
+import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import MobileMenu from "../MobileMenu/MobileMenu";
 import CartIcon from "./CartIcon";
 import HeaderTopbar from "../HeaderTopbar/HeaderTopbar";
@@ -17,10 +18,22 @@ const Header = (props) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
+  const [searchCategory, setSearchCategory] = useState("colleges");
+  const [searchDropdownAnchor, setSearchDropdownAnchor] = useState(null);
   const navigate = useNavigate();
   const location = useLocation();
 
   const { user, logout, updateToken } = useContext(AuthContext);
+
+  // Search categories configuration
+  const searchCategories = [
+    { key: "colleges", label: "Colleges", path: "/colleges" },
+    { key: "online-education", label: "Online Education", path: "/education/OnlineEducation" },
+    { key: "overseas-education", label: "Study Abroad", path: "/education/OverseasEducation" },
+    { key: "vocational-institutes", label: "Vocational Institutes", path: "/education/vocational-institutes" },
+    { key: "coaching-institutes", label: "Coaching Institutes", path: "/education/coaching-institutes" },
+    { key: "government-colleges", label: "Government Colleges", path: "/education/government-colleges" }
+  ];
 
   useEffect(() => {
     const token = localStorage.getItem("userToken");
@@ -40,14 +53,33 @@ const Header = (props) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const getCurrentCategory = () => {
+    return searchCategories.find(cat => cat.key === searchCategory) || searchCategories[0];
+  };
+
   const handleSearchSubmit = (e) => {
     e.preventDefault();
+    const currentCategory = getCurrentCategory();
+    
     if (searchTerm.trim()) {
-      navigate(`/colleges/?search=${encodeURIComponent(searchTerm)}`);
+      navigate(`${currentCategory.path}?search=${encodeURIComponent(searchTerm)}`);
     } else {
-      navigate("/colleges");
+      navigate(currentCategory.path);
     }
     setIsMobileSearchOpen(false);
+  };
+
+  const handleSearchCategoryChange = (categoryKey) => {
+    setSearchCategory(categoryKey);
+    setSearchDropdownAnchor(null);
+  };
+
+  const handleSearchDropdownOpen = (event) => {
+    setSearchDropdownAnchor(event.currentTarget);
+  };
+
+  const handleSearchDropdownClose = () => {
+    setSearchDropdownAnchor(null);
   };
 
   const handleLogout = () => {
@@ -97,6 +129,20 @@ const Header = (props) => {
                 ×
               </button>
             </div>
+            {/* Mobile Search Category Selector */}
+            <div className="mobile-search-category">
+              <select 
+                value={searchCategory}
+                onChange={(e) => setSearchCategory(e.target.value)}
+                className="mobile-search-category-select"
+              >
+                {searchCategories.map(category => (
+                  <option key={category.key} value={category.key}>
+                    {category.label}
+                  </option>
+                ))}
+              </select>
+            </div>
           </form>
         </div>
       </div>
@@ -126,14 +172,32 @@ const Header = (props) => {
                     <li className="menu-item-has-children">
                       <Link to="/colleges">Colleges</Link>
                       <ul className="sub-menu">
-                        <li><Link to="/colleges/?course=&specialization=&currentCity=&preferredCity=&exam=&level=UG&mode=&fees=&payment=">UG</Link></li>
-                        <li><Link to="/colleges/?course=&specialization=&currentCity=&preferredCity=&exam=&level=PG&mode=&fees=&payment=">PG</Link></li>
-                        <li><Link to="/education/vocational-institutes">Certification / Diploma</Link></li>
+                        <li>
+                          <Link to="/colleges/?course=&specialization=&currentCity=&preferredCity=&exam=&level=UG&mode=&fees=&payment=">
+                            UG
+                          </Link>
+                        </li>
+                        <li>
+                          <Link to="/colleges/?course=&specialization=&currentCity=&preferredCity=&exam=&level=PG&mode=&fees=&payment=">
+                            PG
+                          </Link>
+                        </li>
+                        <li>
+                          <Link to="/education/vocational-institutes">
+                            Certification / Diploma
+                          </Link>
+                        </li>
                       </ul>
                     </li>
-                    <li><Link to="/students/tests">Mock Tests / Quiz</Link></li>
-                    <li><Link to={"https://thecounselingcafe.in/"}>Course  Counseling</Link></li>
-                    <li><Link to="/studyabroad">Study Abroad</Link></li>
+                    <li>
+                      <Link to="/students/tests">Mock Tests / Quiz</Link>
+                    </li>
+                    <li>
+                      <Link to={"https://thecounselingcafe.in/"}>Course Counseling</Link>
+                    </li>
+                    <li>
+                      <Link to="/studyabroad">Study Abroad</Link>
+                    </li>
                   </ul>
                 </div>
               </div>
@@ -145,6 +209,15 @@ const Header = (props) => {
                   <div className="desktop-search-container d-none d-lg-block">
                     <form onSubmit={handleSearchSubmit} className="search-form-permanent">
                       <div className="search-input-group">
+                        <div 
+                          className="search-category-selector"
+                          onClick={handleSearchDropdownOpen}
+                        >
+                          <span className="search-category-label">
+                            {getCurrentCategory().label}
+                          </span>
+                          <ArrowDropDownIcon className="search-dropdown-arrow" />
+                        </div>
                         <input
                           type="text"
                           value={searchTerm}
@@ -157,6 +230,37 @@ const Header = (props) => {
                         </button>
                       </div>
                     </form>
+
+                    {/* Search Category Dropdown */}
+                    <Menu
+                      anchorEl={searchDropdownAnchor}
+                      open={Boolean(searchDropdownAnchor)}
+                      onClose={handleSearchDropdownClose}
+                      className="search-category-menu"
+                      PaperProps={{
+                        style: {
+                          marginTop: '8px',
+                          minWidth: '160px'
+                        }
+                      }}
+                    >
+                      {searchCategories.map(category => (
+                        <MenuItem
+                          key={category.key}
+                          onClick={() => handleSearchCategoryChange(category.key)}
+                          selected={searchCategory === category.key}
+                          className="search-category-menu-item"
+                          style={{
+                            fontSize: '14px',
+                            padding: '8px 16px',
+                            backgroundColor: searchCategory === category.key ? '#f0f0f0' : 'transparent',
+                            fontWeight: searchCategory === category.key ? '500' : '400'
+                          }}
+                        >
+                          {category.label}
+                        </MenuItem>
+                      ))}
+                    </Menu>
                   </div>
                   
                   {/* Mobile Icons */}
@@ -178,7 +282,10 @@ const Header = (props) => {
                       </IconButton>
                     )}
                   </div>
-                  <CartIcon/>
+
+                  {/* Cart Icon - Only show when user is logged in */}
+                  {authToken && <CartIcon />}
+                  
                   {/* Desktop Auth Section */}
                   <div className="user-auth-container d-none d-lg-block">
                     {authToken ? (

@@ -48,7 +48,7 @@ const ForgotPassword = () => {
             </Button>
             <Button 
               component={Link}
-              to="/login"
+              to="/user/login"
               variant="contained"
             >
               Back to Login

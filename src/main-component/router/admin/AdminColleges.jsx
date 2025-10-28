@@ -22,7 +22,8 @@ import Swal from "sweetalert2";
 import axios from "axios";
 
 const Colleges = () => {
-  const API_URL = "http://localhost:5000";
+  const API_URL = "https://collegeform.onrender.com" || "https://collegeform-production.up.railway.app" || "http://localhost:5000";
+
   const navigate = useNavigate();
   const [colleges, setColleges] = useState([]);
   const [filteredColleges, setFilteredColleges] = useState([]); // For filtered results
@@ -45,7 +46,7 @@ const Colleges = () => {
   const fetchColleges = async () => {
     try {
       const response = await axios.get(`${API_URL}/api/colleges`);
-      setColleges(response.data.colleges);
+      setColleges(response.data);
       console.log(response.data);
       
     } catch (error) {

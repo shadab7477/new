@@ -54,7 +54,7 @@ const ResetPassword = () => {
     const result = await resetPassword(token, password);
     if (result.success) {
       alert('Password reset successfully! You can now login with your new password.');
-      navigate('/login');
+      navigate('/user/login');
     }
   };
 

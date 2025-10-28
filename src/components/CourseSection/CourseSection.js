@@ -201,14 +201,14 @@ const CourseSection = (props) => {
                         <p className={`card-text mb-1 ${expandedCards[college._id] ? '' : 'text-truncate-3'}`}>
                           {college.description}
                         </p>
-                        {college.description?.length > 150 && (
+                        {/* {college.description?.length > 150 && (
                           <button 
                             className="btn btn-link p-0 text-primary small"
                             onClick={() => toggleExpand(college._id)}
                           >
                             {expandedCards[college._id] ? 'Read Less' : 'Read More'}
                           </button>
-                        )}
+                        )} */}
                       </div>
                       
                       <div className="college-meta d-flex justify-content-between mb-3">
@@ -225,7 +225,7 @@ const CourseSection = (props) => {
                       <div className="specializations mb-0">
                         {college.specializations?.length > 0 ? (
                           <div className="d-flex flex-wrap gap-1">
-                            {college.specializations.slice(0, 2).map(spec => (
+                            {college.specializations.slice(0, 1).map(spec => (
                               <span key={spec} className="badge bg-light text-dark">
                                 {spec}
                               </span>

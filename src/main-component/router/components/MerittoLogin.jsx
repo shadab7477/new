@@ -112,6 +112,8 @@ const LoginPopup = ({ isOpen, onClose, onLogin }) => {
 
 const MerittoLogin = () => {
   const [authToken, setAuthToken] = useState(null);
+  
+  const [showWelcome, setShowWelcome] = useState(false);
   const [showLoginPopup, setShowLoginPopup] = useState(false);
   const navigate = useNavigate();
   const API_URL = "https://collegeform.onrender.com" || "https://collegeform-production.up.railway.app" || "http://localhost:5000";
@@ -143,6 +145,17 @@ const MerittoLogin = () => {
     exams: []
   });
 
+
+   useEffect(() => {
+    if (authToken) {
+      setShowWelcome(true); // show message
+      const timer = setTimeout(() => {
+        setShowWelcome(false); // hide after 2 sec
+      }, 2000);
+
+      return () => clearTimeout(timer); // cleanup
+    }
+  }, [authToken]);
   const [loading, setLoading] = useState({
     courses: true,
     specializations: true,
@@ -467,9 +480,15 @@ const MerittoLogin = () => {
           <img src={logo} className="w-50 d-block m-auto mb-4" alt="" />
 
           {authToken ? (
-            <div className="welcome-message">
-              <p className="text-success text-center">Welcome! You are logged in.</p>
-            </div>
+          showWelcome && (
+
+             <div className="welcome-message">
+            <p className="text-success text-center">
+              Welcome! You are logged in.
+            </p>
+        </div>
+
+          )
           ) : (
             <>
               <div className="row">
